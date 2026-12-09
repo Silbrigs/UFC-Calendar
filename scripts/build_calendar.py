@@ -92,8 +92,118 @@ class FightEvent:
         return "\n".join(lines)
 
 
+FIGHTER_ZH: Dict[str, str] = {
+    "oliveira": "奥利维拉",
+    "lopes": "洛佩斯",
+    "makhachev": "马哈切夫",
+    "topuria": "托普里亚",
+    "pereira": "佩雷拉",
+    "jones": "琼斯",
+    "aspinall": "阿斯皮纳尔",
+    "adesanya": "阿迪萨亚",
+    "du plessis": "杜普莱西斯",
+    "chimaev": "奇马耶夫",
+    "pantoja": "潘托哈",
+    "dvalishvili": "德瓦利什维利",
+    "volkanovski": "沃尔卡诺夫斯基",
+    "holloway": "霍洛威",
+    "poirier": "普瓦里尔",
+    "gaethje": "盖奇",
+    "tsarukyan": "察鲁基扬",
+    "zhang": "张伟丽",
+    "weili": "张伟丽",
+    "yan": "闫晓楠",
+    "song": "宋亚东",
+    "li": "李景亮",
+    "shevchenko": "舍甫琴科",
+    "grasso": "格拉索",
+    "edwards": "爱德华兹",
+    "muhammad": "穆罕默德",
+    "rakhmonov": "拉赫莫诺夫",
+    "strickland": "斯特里克兰",
+    "whittaker": "惠特克",
+    "ankalaev": "安卡拉耶夫",
+    "prochazka": "普罗哈兹卡",
+    "hill": "希尔",
+    "gane": "盖恩",
+    "volkov": "沃尔科夫",
+    "o'malley": "奥马利",
+    "nurmagomedov": "努尔马戈梅多夫",
+    "sandhagen": "桑德哈根",
+    "evloev": "埃夫洛耶夫",
+    "sterling": "斯特林",
+    "usman": "乌斯曼",
+    "covington": "科温顿",
+    "buckley": "巴克利",
+    "garry": "加里",
+    "della maddalena": "德拉马达莱纳",
+    "brady": "布雷迪",
+    "imavov": "伊马沃夫",
+    "borralho": "博拉略",
+    "kopylov": "科皮洛夫",
+    "pimblett": "平布雷特",
+    "hooker": "胡克",
+    "chandler": "钱德勒",
+    "mcgregor": "麦格雷戈",
+    "rountree": "朗特里",
+    "ulberg": "乌尔伯格",
+    "blaydes": "布莱兹",
+    "almeida": "阿尔梅达",
+    "pavlovich": "帕夫洛维奇",
+    "moreno": "莫雷诺",
+    "royval": "罗伊瓦尔",
+    "kara-france": "卡拉-弗朗斯",
+    "figueiredo": "菲格雷多",
+    "cejudo": "塞胡多",
+    "vera": "维拉",
+    "rodriguez": "罗德里格斯",
+    "ortega": "奥尔特加",
+    "allen": "艾伦",
+    "emmett": "埃米特",
+    "mitchell": "米切尔",
+    "silva": "席尔瓦",
+    "harrison": "哈里森",
+    "pena": "佩尼亚",
+    "suarez": "苏亚雷斯",
+    "fiorot": "菲奥罗",
+    "blanchfield": "布兰奇菲尔德",
+}
+
+
+def translate_fighter_zh(name: str) -> Optional[str]:
+    key = name.strip().lower()
+    if key in FIGHTER_ZH:
+        return FIGHTER_ZH[key]
+    try:
+        resp = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "en", "tl": "zh-CN", "dt": "t", "q": name.strip()},
+            timeout=5,
+        )
+        resp.raise_for_status()
+        zh = "".join(seg[0] for seg in resp.json()[0] if seg and seg[0]).strip()
+        if zh and zh.lower() != key:
+            return zh
+    except Exception:
+        pass
+    return None
+
+
+def annotate_fighter(name: str) -> str:
+    clean = name.strip()
+    if not clean or "(" in clean or "（" in clean:
+        return clean
+    zh = translate_fighter_zh(clean)
+    return f"{clean}({zh})" if zh else clean
+
+
 def format_chinese_title(title: str) -> str:
-    return re.sub(r"^UFC Fight Night:\s*", "UFC 格斗之夜：", title)
+    t = re.sub(r"^UFC Fight Night:\s*", "UFC 格斗之夜：", title)
+    m = re.match(r"^(.*?[:：]\s*)(.+?)\s+(vs\.?)\s+(.+)$", t, flags=re.IGNORECASE)
+    if m:
+        prefix, f1, vs, f2 = m.groups()
+        return f"{prefix}{annotate_fighter(f1)} {vs} {annotate_fighter(f2)}"
+    return t
 
 
 def fmt(dt: datetime) -> str:
