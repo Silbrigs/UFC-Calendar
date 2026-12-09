@@ -1,20 +1,11 @@
 [
   {
-    "title": "UFC Fight Night: Adesanya vs Kopylov",
-    "main_utc": "2026-12-05T18:00:00+00:00",
-    "prelims_utc": null,
-    "location": "ANB Arena, Riyadh, Saudi Arabia",
-    "broadcaster": "Paramount+",
-    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
-    "uid": "58acbc54-6da8-5a1c-a26d-be999f35434c@againstthefence.com"
-  },
-  {
     "title": "UFC 335: Oliveira vs. Lopes",
     "main_utc": "2026-12-13T01:00:00+00:00",
     "prelims_utc": null,
-    "location": "Location TBA",
+    "location": "T-Mobile Arena, Las Vegas, NV, USA",
     "broadcaster": "Paramount+",
     "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
-    "uid": "71ceb7ae-c183-5ca5-be66-33a9055313f9@againstthefence.com"
+    "uid": "71ceb7ae-c183-5ca5-be66-33a9055313f9@ufc-calendar"
   }
 ]
