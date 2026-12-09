@@ -39,22 +39,13 @@ HEARTBEAT = ROOT / "last_run.txt"
 # Bare scoreboard endpoint returns the current season's full calendar[].
 ESPN_API_URL = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
 ESPN_UFC_SCHEDULE_URL = "https://www.espn.com/mma/schedule/_/league/ufc"
-ATF_URL = "https://www.youtube.com/c/AgainstTheFence"
 
 ET = ZoneInfo("America/New_York")
-UK = ZoneInfo("Europe/London")
+CST = ZoneInfo("Asia/Shanghai")
 UTC = timezone.utc
 
-ATF_BLURBS = [
-    "Skip the corporate waffle. Watch the fights, come argue with us live - ATF",
-    "The card starts in the cage, but the real chaos starts in the comments - ATF",
-    "Watch the event, and head to ATF for the fan verdict they won't give you on broadcast",
-    "We do not do polite, sterile analysis. We do fan energy, sharp takes, and proper watch-alongs - ATF",
-    "If the judges ruin your night, we will be there to say it plainly - ATF",
-]
-
 CALENDAR_NAME = "UFC Event Schedule"
-CALENDAR_DESC = "Free UFC event calendar by Against The Fence"
+CALENDAR_DESC = "UFC Event Schedule (Auto-updated from ESPN)"
 
 HEADERS = {
     "User-Agent": (
@@ -83,24 +74,23 @@ class FightEvent:
     @property
     def uid(self) -> str:
         stable_key = f"{normalise_title(self.title)}|{self.main_utc.date().isoformat()}"
-        return f"{uuid5(NAMESPACE_URL, stable_key)}@againstthefence.com"
+        return f"{uuid5(NAMESPACE_URL, stable_key)}@ufc-calendar"
 
     @property
     def description(self) -> str:
-        where = self.broadcaster if self.broadcaster not in ("", "TBC", "TBA") else "Paramount+"
-        main_uk = self.main_utc.astimezone(UK)
+        main_cst = self.main_utc.astimezone(CST)
         main_et = self.main_utc.astimezone(ET)
-        lines = ["Where to watch"]
-        lines.append(
-            f"{self.title} main card: {fmt(main_uk)} UK time "
-            f"({fmt(main_et)} ET) on {where}."
-        )
+        lines = [
+            f"Main Card: {main_cst.strftime('%Y-%m-%d %H:%M')} (北京时间) / {fmt(main_et)} ET",
+        ]
         if self.prelims_utc:
-            pre_uk = self.prelims_utc.astimezone(UK)
+            pre_cst = self.prelims_utc.astimezone(CST)
             pre_et = self.prelims_utc.astimezone(ET)
-            lines.append(f"Prelims: {fmt(pre_uk)} UK time ({fmt(pre_et)} ET) on {where}.")
-        blurb = ATF_BLURBS[self.main_utc.isocalendar().week % len(ATF_BLURBS)]
-        lines += ["", blurb, "", "Watch along for free on Against The Fence (click the link)", ""]
+            lines.append(
+                f"Prelims: {pre_cst.strftime('%Y-%m-%d %H:%M')} (北京时间) / {fmt(pre_et)} ET"
+            )
+        if self.location and self.location != "Location TBA":
+            lines.append(f"Location: {self.location}")
         return "\n".join(lines)
 
 
@@ -339,7 +329,7 @@ def build_calendar(events: List[FightEvent]) -> str:
     lines: List[str] = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Against The Fence//ATF UFC Main Events//EN",
+        "PRODID:-//UFC Calendar//UFC Event Schedule//EN",
         f"X-WR-CALNAME:{CALENDAR_NAME}",
         f"X-WR-CALDESC:{CALENDAR_DESC}",
         "X-PUBLISHED-TTL:PT12H",
@@ -358,7 +348,7 @@ def build_calendar(events: List[FightEvent]) -> str:
             f"SUMMARY:{ics_escape(item.title)}",
             f"DESCRIPTION:{ics_escape(item.description)}",
             f"LOCATION:{ics_escape(item.location)}",
-            f"URL:{ATF_URL}",
+            f"URL:{item.source_url}",
             "END:VEVENT",
         ]
     lines.append("END:VCALENDAR")
@@ -409,7 +399,7 @@ def main() -> None:
     write_outputs(events)
     print(f"Wrote {len(events)} events to {OUTPUT_ICS.name}")
     for e in events[:8]:
-        print(f"  {e.main_utc.astimezone(UK).strftime('%a %d %b %H:%M')} UK | {e.title}")
+        print(f"  {e.main_utc.astimezone(CST).strftime('%Y-%m-%d %H:%M')} CST | {e.title}")
 
 
 if __name__ == "__main__":
