@@ -6,11 +6,11 @@ X-WR-CALDESC:UFC 赛事日历（自动从 ESPN 更新）
 X-PUBLISHED-TTL:PT12H
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
-UID:71ceb7ae-c183-5ca5-be66-33a9055313f9@ufc-calendar
-DTSTAMP:20261209T104501Z
+UID:243946ab-989e-588f-8bb0-4d100fbe135f@ufc-calendar
+DTSTAMP:20261209T110330Z
 DTSTART:20261213T010000Z
 DTEND:20261213T040000Z
-SUMMARY:UFC 335: Oliveira vs. Lopes
+SUMMARY:UFC 335: Oliveira(奥利维拉) vs. Lopes(洛佩斯)
 DESCRIPTION:主赛时间：2026-12-13 09:00 (北京时间)\n比赛地点：T-Mobile Arena\, Las Vegas\, NV\, USA
 LOCATION:T-Mobile Arena\, Las Vegas\, NV\, USA
 URL:https://www.espn.com/mma/schedule/_/league/ufc
