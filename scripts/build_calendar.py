@@ -79,18 +79,16 @@ class FightEvent:
     @property
     def description(self) -> str:
         main_cst = self.main_utc.astimezone(CST)
-        main_et = self.main_utc.astimezone(ET)
         lines = [
-            f"Main Card: {main_cst.strftime('%Y-%m-%d %H:%M')} (北京时间) / {fmt(main_et)} ET",
+            f"主赛时间：{main_cst.strftime('%Y-%m-%d %H:%M')} (北京时间)",
         ]
         if self.prelims_utc:
             pre_cst = self.prelims_utc.astimezone(CST)
-            pre_et = self.prelims_utc.astimezone(ET)
             lines.append(
-                f"Prelims: {pre_cst.strftime('%Y-%m-%d %H:%M')} (北京时间) / {fmt(pre_et)} ET"
+                f"副赛时间：{pre_cst.strftime('%Y-%m-%d %H:%M')} (北京时间)"
             )
         if self.location and self.location != "Location TBA":
-            lines.append(f"Location: {self.location}")
+            lines.append(f"比赛地点：{self.location}")
         return "\n".join(lines)
 
 
