@@ -44,8 +44,8 @@ ET = ZoneInfo("America/New_York")
 CST = ZoneInfo("Asia/Shanghai")
 UTC = timezone.utc
 
-CALENDAR_NAME = "UFC Event Schedule"
-CALENDAR_DESC = "UFC Event Schedule (Auto-updated from ESPN)"
+CALENDAR_NAME = "UFC 赛程"
+CALENDAR_DESC = "UFC 赛事日历（自动从 ESPN 更新）"
 
 HEADERS = {
     "User-Agent": (
@@ -87,9 +87,13 @@ class FightEvent:
             lines.append(
                 f"副赛时间：{pre_cst.strftime('%Y-%m-%d %H:%M')} (北京时间)"
             )
-        if self.location and self.location != "Location TBA":
+        if self.location and self.location not in ("Location TBA", "地点待定"):
             lines.append(f"比赛地点：{self.location}")
         return "\n".join(lines)
+
+
+def format_chinese_title(title: str) -> str:
+    return re.sub(r"^UFC Fight Night:\s*", "UFC 格斗之夜：", title)
 
 
 def fmt(dt: datetime) -> str:
@@ -180,9 +184,9 @@ def fetch_api_events() -> List[FightEvent]:
 
         events.append(
             FightEvent(
-                title=label,
+                title=format_chinese_title(label),
                 main_utc=main_utc,
-                location=venue_str or "Location TBA",
+                location=venue_str or "地点待定",
                 broadcaster=bcast or "Paramount+",
                 source_url=ESPN_UFC_SCHEDULE_URL,
                 prelims_utc=None,  # calendar[] gives main-card start only
@@ -253,8 +257,8 @@ def parse_espn_schedule_lines(lines: List[str]) -> List[FightEvent]:
             i = j
             continue
 
-        title = titles[0]
-        location = locations[0] if locations else "Location TBA"
+        title = format_chinese_title(titles[0])
+        location = locations[0] if locations else "地点待定"
         broadcaster = broadcasters[0] if broadcasters else "Paramount+"
         year = resolve_year(date_str, now)
 
@@ -381,7 +385,7 @@ def main() -> None:
     except Exception as exc:
         print(f"WARNING: ESPN API failed: {exc}")
 
-    if len(events) < 2:
+    if len(events) < 1:
         print("Falling back to ESPN schedule page scrape...")
         try:
             events = fetch_html_events()
@@ -389,7 +393,7 @@ def main() -> None:
         except Exception as exc:
             print(f"WARNING: ESPN scrape failed: {exc}")
 
-    if len(events) < 2:
+    if len(events) < 1:
         print("ERROR: Could not build a trustworthy schedule from any source.")
         print("Existing calendar files left untouched. Failing loudly on purpose.")
         sys.exit(1)

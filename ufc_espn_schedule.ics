@@ -1,28 +1,18 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Against The Fence//ATF UFC Main Events//EN
-X-WR-CALNAME:UFC Event Schedule
-X-WR-CALDESC:Free UFC event calendar by Against The Fence
+PRODID:-//UFC Calendar//UFC Event Schedule//EN
+X-WR-CALNAME:UFC 赛程
+X-WR-CALDESC:UFC 赛事日历（自动从 ESPN 更新）
 X-PUBLISHED-TTL:PT12H
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
-UID:58acbc54-6da8-5a1c-a26d-be999f35434c@againstthefence.com
-DTSTAMP:20261204T065640Z
-DTSTART:20261205T180000Z
-DTEND:20261205T210000Z
-SUMMARY:UFC Fight Night: Adesanya vs Kopylov
-DESCRIPTION:Where to watch\nUFC Fight Night: Adesanya vs Kopylov main card: 6:00 PM Sat UK time (1:00 PM Sat ET) on Paramount+.\n\nIf the judges ruin your night\, we will be there to say it plainly - ATF\n\nWatch along for free on Against The Fence (click the link)\n
-LOCATION:ANB Arena\, Riyadh\, Saudi Arabia
-URL:https://www.youtube.com/c/AgainstTheFence
-END:VEVENT
-BEGIN:VEVENT
-UID:71ceb7ae-c183-5ca5-be66-33a9055313f9@againstthefence.com
-DTSTAMP:20261204T065640Z
+UID:71ceb7ae-c183-5ca5-be66-33a9055313f9@ufc-calendar
+DTSTAMP:20261209T104300Z
 DTSTART:20261213T010000Z
 DTEND:20261213T040000Z
 SUMMARY:UFC 335: Oliveira vs. Lopes
-DESCRIPTION:Where to watch\nUFC 335: Oliveira vs. Lopes main card: 1:00 AM Sun UK time (8:00 PM Sat ET) on Paramount+.\n\nSkip the corporate waffle. Watch the fights\, come argue with us live - ATF\n\nWatch along for free on Against The Fence (click the link)\n
-LOCATION:Location TBA
-URL:https://www.youtube.com/c/AgainstTheFence
+DESCRIPTION:主赛时间：2026-12-13 09:00 (北京时间)
+LOCATION:地点待定
+URL:https://www.espn.com/mma/schedule/_/league/ufc
 END:VEVENT
 END:VCALENDAR
