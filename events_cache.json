@@ -1,11 +1,74 @@
 [
   {
-    "title": "UFC 335: Oliveira(\u5965\u5229\u7ef4\u62c9) vs. Lopes(\u6d1b\u4f69\u65af)",
-    "main_utc": "2026-12-13T01:00:00+00:00",
+    "title": "UFC \u683c\u6597\u4e4b\u591c\uff1aRodriguez(\u7f57\u5fb7\u91cc\u683c\u65af) vs. Garcia(\u52a0\u897f\u4e9a)",
+    "main_utc": "2027-01-17T01:00:00+00:00",
     "prelims_utc": null,
-    "location": "T-Mobile Arena, Las Vegas, NV, USA",
+    "location": "American Airlines Center, Dallas, TX, USA",
     "broadcaster": "Paramount+",
     "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
-    "uid": "243946ab-989e-588f-8bb0-4d100fbe135f@ufc-calendar"
+    "uid": "df857277-a6c8-5984-8214-48f466c46cbd@ufc-calendar"
+  },
+  {
+    "title": "UFC \u683c\u6597\u4e4b\u591c\uff1aBrady(\u5e03\u96f7\u8fea) vs. Bonfim(\u90a6\u82ac)",
+    "main_utc": "2027-01-24T01:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "394308f8-69c3-5bb5-9992-b70d943f2ae2@ufc-calendar"
+  },
+  {
+    "title": "UFC 336: Van(\u8d27\u8f66) vs. Kape(\u5361\u666e)",
+    "main_utc": "2027-01-31T00:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "bda525a7-3439-5954-a172-57f60b7a3f3e@ufc-calendar"
+  },
+  {
+    "title": "UFC \u683c\u6597\u4e4b\u591c\uff1aSalkilld(\u7d22\u5c14\u57fa\u5c14\u5fb7) vs. Saint Denis(\u5723\u4e39\u5c3c\u65af)",
+    "main_utc": "2027-02-06T22:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "050726e1-67d3-5a71-b883-1b059fe82ddf@ufc-calendar"
+  },
+  {
+    "title": "UFC \u683c\u6597\u4e4b\u591c\uff1aPyfer(\u76ae\u5f17) vs. Nickal(\u954d)",
+    "main_utc": "2027-02-14T01:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "c934ffb4-dff0-5e3c-b964-781511eaf460@ufc-calendar"
+  },
+  {
+    "title": "UFC 337: Strickland(\u65af\u7279\u91cc\u514b\u5170) vs. Imavov 2(\u4f0a\u9a6c\u6c83\u592b2\u53f7)",
+    "main_utc": "2027-02-21T01:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "cd2bcb48-b608-5397-b9db-e4a1757033a2@ufc-calendar"
+  },
+  {
+    "title": "UFC \u683c\u6597\u4e4b\u591c\uff1aVegas",
+    "main_utc": "2027-02-28T01:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "aaf41c79-aec6-5988-bbb9-75535394104e@ufc-calendar"
+  },
+  {
+    "title": "UFC \u683c\u6597\u4e4b\u591c\uff1aJapan",
+    "main_utc": "2027-03-27T15:00:00+00:00",
+    "prelims_utc": null,
+    "location": "\u5730\u70b9\u5f85\u5b9a",
+    "broadcaster": "Paramount+",
+    "source_url": "https://www.espn.com/mma/schedule/_/league/ufc",
+    "uid": "628998b7-5084-51c9-9657-e9ae7f8731fd@ufc-calendar"
   }
 ]
